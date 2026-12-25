@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Giảng viên — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-teacher"><div><span class="badge mb-12">Giảng viên · SV2</span><h1 class="section-title">Thống kê lớp học</h1><p class="section-sub">Theo dõi kết quả theo chuyên đề và nhận diện những hồ sơ cần ôn tập thêm.</p></div></div>
+    <section id="teacher-stats-strip" class="stats-strip mb-24"></section>
+    <section class="card mb-24"><h2 class="mb-16">Kết quả theo chuyên đề</h2><div id="teacher-class-stats" class="grid-3"></div></section>
+    <section class="card mb-24"><h2 class="mb-16">Độ khó theo câu hỏi</h2><div id="class-question-difficulty" role="status"></div></section>
+    <section class="card"><h2 class="mb-16">Sinh viên cần hỗ trợ</h2><div id="class-support-list" role="status"></div></section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>

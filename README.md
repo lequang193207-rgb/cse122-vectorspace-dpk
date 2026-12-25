@@ -97,10 +97,20 @@ Khuyến nghị cách 1:
 - Quy trình: `task → branch → code → commit → push → PR → review → merge dev → test → merge main`.
 - Commit theo Conventional Commits: `feat:`, `fix:`, `style:`, `refactor:`, `docs:`.
 - Chi tiết phân công: [docs/team-assignment.md](docs/team-assignment.md).
+- Lịch sử nhánh & phát hành:
+
+| Nhánh | Nội dung | PR → `dev` | Người thực hiện |
+|---|---|---|---|
+| `feature/sv2-mock-api` | Mock API: `db.json` + `js/api.js` | #1 | SV2 Dương Đức Phong |
+| `feature/sv1-khach-sinh-vien` | Giao diện dùng chung, Khách, Sinh viên | #2 | SV1 Vũ Thành Đạt |
+| `feature/sv2-giang-vien` | Màn hình & luồng Giảng viên | #3 | SV2 Dương Đức Phong |
+| `feature/sv3-quan-tri` | Quản trị viên + tích hợp, tài liệu phát hành | #4 | SV3 Nguyễn Đăng Đức Khiêm |
+
+- Phát hành: `dev` được merge vào `main` sau khi rà soát toàn bộ màn hình (bảng kiểm kê 15/15 + 8/8 dùng chung), kiểm tra liên kết nội bộ và responsive.
 
 ## Kiểm thử
 
-- Đã kiểm tra liên kết nội bộ trong toàn bộ trang (297 liên kết, 0 liên kết hỏng).
+- Đã kiểm tra toàn bộ tham chiếu nội bộ trong 52 tệp HTML/JS (liên kết trang, CSS, JS, ảnh, PDF): 332 tham chiếu, 0 tham chiếu hỏng.
 - Giao diện responsive với các breakpoint 1180px / 820px / 560px trong `css/responsive.css` (và các breakpoint bổ sung trong `css/style.css`).
 - Kiểm thử đa trình duyệt (Chrome, Firefox, Edge, Safari): _cập nhật kết quả trước khi nộp_.
 - Video OBS giảng giải của từng thành viên: _cập nhật liên kết trước khi nộp_.

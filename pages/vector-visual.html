@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sân khấu Mô phỏng 2D &amp; 3D — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/visitor-learning.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell-wide">
+    <section id="visitor-world-shell" class="math-world-shell" data-topic="vectors">
+      <div data-world-svg></div>
+      <div class="world-inner">
+        <div id="topic-switcher-bar" class="topic-switcher-bar"></div>
+
+        <div class="world-header-block">
+          <div>
+            <div id="world-topic-meta" class="flex-row mb-12"></div>
+            <h1 id="world-topic-title" class="world-title">Vector & Không gian Rn</h1>
+            <p id="world-topic-desc" class="world-desc"></p>
+          </div>
+          <div class="flex-row">
+            <a class="btn btn-glass" href="visitor-sports.html">← Tất cả 7 chuyên đề</a>
+            <a class="btn btn-accent" href="login.html">Vào phòng lab thực hành</a>
+          </div>
+        </div>
+
+        <div class="flex-row" role="group" aria-label="Chế độ mô phỏng">
+          <button type="button" class="aside-mode-btn active" data-visitor-view="3d" aria-controls="visitor-stage-3d" aria-pressed="true">Mô phỏng 3D</button>
+          <button type="button" class="aside-mode-btn" data-visitor-view="2d" aria-controls="visitor-stage-2d" aria-pressed="false">Vector 2D</button>
+        </div>
+
+        <section id="vector-space-controls" class="glass-card visitor-learning mb-12" aria-label="Thực hành vector 3D"></section>
+        <div id="visitor-stage-3d" class="world-stage-grid">
+          <div class="sim-stage-card">
+            <div id="sim-selector-tabs" class="sim-selector-tabs"></div>
+
+            <div class="viewport-3d-wrap">
+              <div id="viewport-3d-canvas" class="viewport-3d-canvas"></div>
+              <div class="viewport-hud-top">
+                <div class="camera-preset-group">
+                  <button type="button" class="cam-btn active" data-cam-preset="front">Góc chính diện</button>
+                  <button type="button" class="cam-btn" data-cam-preset="side">Góc ngang soi mặt phẳng</button>
+                  <button type="button" class="cam-btn" data-cam-preset="top">Góc trên cao toàn không gian</button>
+                </div>
+                <span id="sim-angle-badge" class="angle-hud-badge">Góc đo 3D: 0°</span>
+              </div>
+            </div>
+
+            <div class="subtitle-overlay">
+              <div>
+                <span id="sim-sub-phase" class="subtitle-phase-tag">Pha 1: Thiết lập đầu vào</span>
+                <div id="sim-sub-text" class="subtitle-text">Đang khởi tạo mô phỏng 3D...</div>
+              </div>
+              <div id="sim-sub-formula" class="subtitle-formula">T(x) = A · x</div>
+            </div>
+
+            <div class="player-controls">
+              <div class="phase-scrubber-box">
+                <div class="phase-labels">
+                  <span>Pha 1: Thiết lập đầu vào</span>
+                  <span>Pha 2: Biến đổi & Phát sinh</span>
+                  <span>Pha 3: Kết luận & Bất biến</span>
+                </div>
+                <div class="phase-bar-wrap">
+                  <div class="phase-seg-1"></div>
+                  <div class="phase-seg-2"></div>
+                  <div class="phase-seg-3"></div>
+                  <div id="sim-playhead" class="phase-playhead" style="left:0%;"></div>
+                  <input id="sim-scrubber" class="phase-range-input" type="range" min="0" max="1000" value="0" aria-label="Tua tiến độ mô phỏng">
+                </div>
+              </div>
+
+              <div class="control-toolbar">
+                <div class="control-group">
+                  <button type="button" id="sim-play-btn" class="btn btn-accent btn-sm">Tạm dừng</button>
+                  <button type="button" class="speed-pill" data-speed="0.25">0.25x</button>
+                  <button type="button" class="speed-pill" data-speed="0.5">0.5x</button>
+                  <button type="button" class="speed-pill active" data-speed="1">1.0x</button>
+                </div>
+                <button type="button" id="sim-angle-toggle" class="btn btn-glass btn-sm">Vòng cung đo góc: Bật</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="glass-card">
+            <div class="aside-mode-tabs">
+              <button type="button" class="aside-mode-btn active" data-aside-tab="editor">Sửa mô hình 3D</button>
+              <button type="button" class="aside-mode-btn" data-aside-tab="phases">Phân tích 3 pha</button>
+            </div>
+            <div data-aside-pane="editor">
+              <div id="live-3d-editor"></div>
+            </div>
+            <div data-aside-pane="phases" style="display:none;">
+              <p style="font-size:0.84rem;opacity:0.86;" class="mb-12">Bấm vào từng pha để nhảy trực tiếp đến thời điểm biến đổi tương ứng trên sân khấu 3D.</p>
+              <div id="phase-analysis-list" class="phase-analysis-list"></div>
+            </div>
+          </aside>
+        </div>
+
+        <section id="visitor-stage-2d" class="world-stage-grid visitor-learning" aria-labelledby="visitor-vector-heading" hidden>
+          <div class="sim-stage-card">
+            <div class="flex-between mb-12">
+              <h2 id="visitor-vector-heading">Vector trên mặt phẳng Oxy</h2>
+              <span class="badge badge-accent">Không gian R²</span>
+            </div>
+            <div class="viewport-3d-wrap visitor-vector-plot">
+              <svg data-vector-plot viewBox="0 0 480 320" role="img" aria-label="Mặt phẳng Oxy với các vector u, v và tổng u + v"></svg>
+            </div>
+            <div class="visitor-vector-legend flex-row mt-12" aria-label="Chú giải đồ thị">
+              <span class="badge vector-u">u</span><span class="badge vector-v">v</span><span class="badge vector-sum">u + v</span><span class="badge" style="color:#f472b6;">k·u</span><span class="badge" style="color:#fb923c;">T(u) = A·u</span>
+            </div>
+          </div>
+          <div class="glass-card">
+            <div class="flex-between mb-12">
+              <h3>Chỉnh tọa độ</h3>
+              <button type="button" class="btn btn-glass btn-sm" data-vector-reset>Mặc định</button>
+            </div>
+            <p id="visitor-vector-help" class="mb-12">Kéo đầu mút trên lưới hoặc nhập tọa độ từ −10 đến 10.</p>
+            <fieldset class="visitor-vector-fields mb-12">
+              <legend>Vector u = (x, y)</legend>
+              <div class="visitor-vector-pair">
+                <label>x <input class="mini-num-input" data-vector-coordinate="0" type="number" min="-10" max="10" step="any" value="3" aria-label="Tọa độ x của u" aria-describedby="visitor-vector-help" required></label>
+                <label>y <input class="mini-num-input" data-vector-coordinate="1" type="number" min="-10" max="10" step="any" value="1" aria-label="Tọa độ y của u" aria-describedby="visitor-vector-help" required></label>
+              </div>
+            </fieldset>
+            <fieldset class="visitor-vector-fields mb-12">
+              <legend>Vector v = (x, y)</legend>
+              <div class="visitor-vector-pair">
+                <label>x <input class="mini-num-input" data-vector-coordinate="2" type="number" min="-10" max="10" step="any" value="1" aria-label="Tọa độ x của v" aria-describedby="visitor-vector-help" required></label>
+                <label>y <input class="mini-num-input" data-vector-coordinate="3" type="number" min="-10" max="10" step="any" value="2" aria-label="Tọa độ y của v" aria-describedby="visitor-vector-help" required></label>
+              </div>
+            </fieldset>
+            <p class="mb-12" data-vector-error role="status" hidden>Nhập số hữu hạn từ −10 đến 10. Đồ thị giữ tọa độ hợp lệ gần nhất.</p>
+            <fieldset class="visitor-vector-fields mb-12">
+              <legend>Nhân vô hướng k·u &amp; Ánh xạ tuyến tính T(u) = A·u</legend>
+              <div class="visitor-vector-pair mb-12">
+                <label>Hệ số k <input class="mini-num-input" data-vector-scalar type="number" min="-3" max="3" step="0.5" value="1.5" aria-label="Hệ số nhân vô hướng k"></label>
+                <label>Phép biến đổi mẫu
+                  <select class="mini-num-input" data-matrix-preset aria-label="Chọn phép biến đổi tuyến tính mẫu">
+                    <option value="identity">Đơn vị I₂</option>
+                    <option value="rotate45">Xoay 45°</option>
+                    <option value="scale">Co dãn (1.5, 0.5)</option>
+                    <option value="projX">Chiếu lên trục Ox</option>
+                    <option value="reflectY">Đối xứng qua Oy</option>
+                    <option value="shear">Trượt Shear</option>
+                  </select>
+                </label>
+              </div>
+              <div class="visitor-vector-pair">
+                <label>a₁₁ <input class="mini-num-input" data-matrix-cell="0" type="number" min="-5" max="5" step="0.1" value="1" aria-label="Phần tử a11"></label>
+                <label>a₁₂ <input class="mini-num-input" data-matrix-cell="1" type="number" min="-5" max="5" step="0.1" value="0" aria-label="Phần tử a12"></label>
+                <label>a₂₁ <input class="mini-num-input" data-matrix-cell="2" type="number" min="-5" max="5" step="0.1" value="0" aria-label="Phần tử a21"></label>
+                <label>a₂₂ <input class="mini-num-input" data-matrix-cell="3" type="number" min="-5" max="5" step="0.1" value="1" aria-label="Phần tử a22"></label>
+              </div>
+            </fieldset>
+            <div class="live-readout-box" data-vector-readout></div>
+          </div>
+        </section>
+
+        <section id="tutor-prompts-host" class="glass-card"></section>
+
+        <section id="flashcards-host" class="glass-card"></section>
+
+        <section id="visitor-quiz" class="glass-card visitor-learning" aria-labelledby="visitor-quiz-heading">
+          <div class="flex-between mb-12">
+            <div><span class="badge badge-accent">Quiz nhanh</span><h3 id="visitor-quiz-heading" class="mt-12">Kiểm tra sau khi ôn flashcard</h3></div>
+            <span class="badge" data-quiz-progress></span>
+          </div>
+          <form data-quiz-form>
+            <fieldset class="visitor-quiz-choices mb-12" data-quiz-choices>
+              <legend data-quiz-question></legend>
+              <div data-quiz-options></div>
+            </fieldset>
+            <p class="live-readout-box mb-12" data-quiz-feedback role="status" hidden></p>
+            <div class="flex-row">
+              <button type="submit" class="btn btn-accent btn-sm" data-quiz-check>Kiểm tra đáp án</button>
+              <button type="button" class="btn btn-accent btn-sm" data-quiz-next hidden>Câu tiếp theo →</button>
+              <button type="button" class="btn btn-glass btn-sm" data-quiz-reset hidden>Làm lại ↻</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="session-split-grid">
+          <div class="glass-card">
+            <span class="badge mb-12">Định mức 2 tiết / tuần</span>
+            <h3 id="session1-title" class="mb-12">Tiết 1: Phân tích cấu trúc & Mô phỏng 3D</h3>
+            <p id="session1-summary" style="font-size:0.9rem;opacity:0.9;" class="mb-12"></p>
+            <div id="session1-concepts" class="flex-row"></div>
+          </div>
+          <div class="glass-card">
+            <span class="badge mb-12">Thực hành có chấm điểm</span>
+            <h3 id="session2-title" class="mb-12">Tiết 2: Thực hành biến đổi & Chấm điểm</h3>
+            <p id="session2-summary" style="font-size:0.9rem;opacity:0.9;" class="mb-16"></p>
+            <a class="btn btn-glass btn-sm" href="login.html">Đăng nhập Sinh viên để thực hành Tiết 2 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/motion-player.js"></script>
+  <script src="../js/modules/visitor-learning.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Tài khoản — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-admin">
+      <div>
+        <h1 class="section-title">Quản lý Tài khoản & Phân quyền</h1>
+        <p class="section-sub">Duyệt, vô hiệu hóa, kích hoạt lại và gán vai trò cho hồ sơ người dùng. Chỉ nhập dữ liệu mẫu; không nhập tên thật, email hoặc mật khẩu.</p>
+      </div>
+    </div>
+
+    <section class="card mb-24">
+      <h3 class="mb-16">Thêm / Cập nhật Tài khoản</h3>
+      <form id="admin-user-form" autocomplete="off">
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="au-name">Tên hiển thị</label>
+            <input class="form-input" id="au-name" type="text" placeholder="Học viên 06" maxlength="80" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="au-role">Vai trò</label>
+            <select class="form-select" id="au-role">
+              <option value="student">Sinh viên</option>
+              <option value="teacher">Giảng viên</option>
+              <option value="admin" hidden>Quản trị viên</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="au-grade">Lớp học phần</label>
+            <input class="form-input" id="au-grade" type="text" placeholder="Lớp K20-CNTT1" maxlength="100" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Thêm hồ sơ chờ duyệt</button>
+        <button type="button" class="btn btn-glass" id="au-cancel" hidden>Hủy sửa</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <p class="text-soft mb-12">Trạng thái lưu trong trình duyệt này. Hồ sơ chờ duyệt hoặc bị vô hiệu hóa không thể mở từ bảng quản trị.</p>
+      <div class="form-group">
+        <label class="form-label" for="au-status-filter">Lọc theo trạng thái</label>
+        <select class="form-select" id="au-status-filter">
+          <option value="">Tất cả</option>
+          <option value="pending">Chờ duyệt</option>
+          <option value="active">Đang hoạt động</option>
+          <option value="disabled">Vô hiệu hóa</option>
+        </select>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Tên hiển thị</th>
+              <th>Vai trò</th>
+              <th>Lớp học phần</th>
+              <th>Trạng thái</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin-users-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>

@@ -1,40 +1,40 @@
 # Bảng kiểm kê màn hình bắt buộc — VectorSpace (BTL-02)
 
-> Nhóm DPK (Team 02) · Cập nhật: 25/12/2026
+> Nhóm DPK (Team 02) · Cập nhật: 25/12/2026 · Trạng thái: 15/15 màn hình vai trò và 8/8 màn hình dùng chung đã hoàn thành, đã merge vào `dev`.
 > Ký hiệu CRUD: **C** = Create, **R** = Read, **U** = Update, **D** = Delete.
 
 ## 1. Màn hình theo vai trò
 
 | Vai trò | Mục tiêu | Nhiệm vụ | Màn hình | Tệp | CRUD/Trạng thái | Người phụ trách | Trạng thái |
 |---|---|---|---|---|---|---|---|
-| Khách | Giới thiệu khóa | Xem bài giảng & minh họa vector công khai | Trang chủ | `index.html` | R | SV1 | Đang thực hiện |
-| Khách | Biết thông tin khóa & đăng ký | Xem danh sách khóa | Trang khóa học | `pages/courses.html` | R/C | SV1 | Đang thực hiện |
-| Khách | Xem học liệu mẫu | Duyệt minh họa không gian vector | Gallery Vector | `pages/vector-visual.html` | R | SV1 | Đang thực hiện |
-| Sinh viên | Học bài trực quan | Xem bài giảng kèm mô phỏng vector | Học bài | `pages/lesson-view.html` | R | SV1 | Đang thực hiện |
-| Sinh viên | Luyện tập ma trận | Làm bài tập có lời giải từng bước | Làm bài tập | `pages/matrix-practice.html` | R/C/U | SV1 | Đang thực hiện |
-| Sinh viên | Kiểm tra kiến thức | Làm đề kiểm tra | Làm đề kiểm tra | `pages/exam-taking.html` | R/C | SV1 | Đang thực hiện |
-| Sinh viên | Theo dõi tiến độ | Xem điểm, lịch sử, tiến độ | Bảng điểm của tôi | `pages/my-progress.html` | R | SV1 | Đang thực hiện |
-| Sinh viên | Ôn tập nhanh | Ôn với flashcards khái niệm | Flashcard | `pages/flashcards.html` | R | SV1 | Đang thực hiện |
-| Giảng viên | Dựng học liệu | Soạn bài giảng có mô phỏng | Soạn bài giảng | `pages/lesson-editor.html` | C/R/U/D | SV2 | Đang thực hiện |
-| Giảng viên | Giao bài/đề | Quản lý bài tập, đề | Quản lý bài tập & đề | `pages/assignment-manager.html` | C/R/U/D | SV2 | Đang thực hiện |
-| Giảng viên | Chấm & phản hồi | Chấm bài, nhận xét | Chấm bài | `pages/grading.html` | R/U | SV2 | Đang thực hiện |
-| Giảng viên | Xem thống kê lớp | Xem biểu đồ điểm, độ khó câu hỏi | Thống kê lớp học | `pages/class-stats.html` | R | SV2 | Đang thực hiện |
-| Quản trị viên | Quản lý tài khoản | Duyệt/hủy tài khoản | Quản lý tài khoản | `pages/admin-users.html` | C/R/U/D | SV3 | Đang thực hiện |
-| Quản trị viên | Quản lý khóa/chương | Tạo khóa, sắp xếp chương | Quản lý khóa học | `pages/admin-courses.html` | C/R/U/D | SV3 | Đang thực hiện |
-| Quản trị viên | Cấu hình & báo cáo | Cấu hình, xem báo cáo tổng | Bảng điều khiển admin | `pages/admin-dashboard.html` | R/U | SV3 | Đang thực hiện |
+| Khách | Giới thiệu khóa | Xem bài giảng & minh họa vector công khai | Trang chủ | `index.html` | R | SV1 | Hoàn thành |
+| Khách | Biết thông tin khóa & đăng ký | Xem danh sách khóa | Trang khóa học | `pages/courses.html` | R/C | SV1 | Hoàn thành |
+| Khách | Xem học liệu mẫu | Duyệt minh họa không gian vector | Gallery Vector | `pages/vector-visual.html` | R | SV1 | Hoàn thành |
+| Sinh viên | Học bài trực quan | Xem bài giảng kèm mô phỏng vector | Học bài | `pages/lesson-view.html` | R | SV1 | Hoàn thành |
+| Sinh viên | Luyện tập ma trận | Làm bài tập có lời giải từng bước | Làm bài tập | `pages/matrix-practice.html` | R/C/U | SV1 | Hoàn thành |
+| Sinh viên | Kiểm tra kiến thức | Làm đề kiểm tra | Làm đề kiểm tra | `pages/exam-taking.html` | R/C | SV1 | Hoàn thành |
+| Sinh viên | Theo dõi tiến độ | Xem điểm, lịch sử, tiến độ | Bảng điểm của tôi | `pages/my-progress.html` | R | SV1 | Hoàn thành |
+| Sinh viên | Ôn tập nhanh | Ôn với flashcards khái niệm | Flashcard | `pages/flashcards.html` | R | SV1 | Hoàn thành |
+| Giảng viên | Dựng học liệu | Soạn bài giảng có mô phỏng | Soạn bài giảng | `pages/lesson-editor.html` | C/R/U/D | SV2 | Hoàn thành |
+| Giảng viên | Giao bài/đề | Quản lý bài tập, đề | Quản lý bài tập & đề | `pages/assignment-manager.html` | C/R/U/D | SV2 | Hoàn thành |
+| Giảng viên | Chấm & phản hồi | Chấm bài, nhận xét | Chấm bài | `pages/grading.html` | R/U | SV2 | Hoàn thành |
+| Giảng viên | Xem thống kê lớp | Xem biểu đồ điểm, độ khó câu hỏi | Thống kê lớp học | `pages/class-stats.html` | R | SV2 | Hoàn thành |
+| Quản trị viên | Quản lý tài khoản | Duyệt/hủy tài khoản | Quản lý tài khoản | `pages/admin-users.html` | C/R/U/D | SV3 | Hoàn thành |
+| Quản trị viên | Quản lý khóa/chương | Tạo khóa, sắp xếp chương | Quản lý khóa học | `pages/admin-courses.html` | C/R/U/D | SV3 | Hoàn thành |
+| Quản trị viên | Cấu hình & báo cáo | Cấu hình, xem báo cáo tổng | Bảng điều khiển admin | `pages/admin-dashboard.html` | R/U | SV3 | Hoàn thành |
 
 ## 2. Màn hình dùng chung
 
 | Màn hình | Tệp | Vai trò sử dụng | Người phụ trách | Trạng thái |
 |---|---|---|---|---|
-| Đăng nhập | `pages/login.html` | Cả 3 vai trò | SV1 | Đang thực hiện |
-| Đăng ký | `pages/register.html` | Khách | SV1 | Đang thực hiện |
-| Quên mật khẩu | `pages/forgot-password.html` | Khách | SV1 | Đang thực hiện |
-| Hồ sơ cá nhân | `pages/profile.html` | Đã đăng nhập | SV1 | Đang thực hiện |
-| Cài đặt | `pages/settings.html` | Đã đăng nhập | SV1 | Đang thực hiện |
-| Thông báo | `pages/notifications.html` | Đã đăng nhập | SV1 | Đang thực hiện |
-| Không có quyền truy cập | `pages/403.html` | — | SV1 | Đang thực hiện |
-| Không tìm thấy trang | `pages/404.html` | — | SV1 | Đang thực hiện |
+| Đăng nhập | `pages/login.html` | Cả 3 vai trò | SV1 | Hoàn thành |
+| Đăng ký | `pages/register.html` | Khách | SV1 | Hoàn thành |
+| Quên mật khẩu | `pages/forgot-password.html` | Khách | SV1 | Hoàn thành |
+| Hồ sơ cá nhân | `pages/profile.html` | Đã đăng nhập | SV1 | Hoàn thành |
+| Cài đặt | `pages/settings.html` | Đã đăng nhập | SV1 | Hoàn thành |
+| Thông báo | `pages/notifications.html` | Đã đăng nhập | SV1 | Hoàn thành |
+| Không có quyền truy cập | `pages/403.html` | — | SV1 | Hoàn thành |
+| Không tìm thấy trang | `pages/404.html` | — | SV1 | Hoàn thành |
 
 ## 3. Màn hình bổ sung (ngoài bảng kiểm kê)
 

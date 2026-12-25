@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cài đặt giao diện & Dữ liệu — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head">
+      <div>
+        <h1 class="section-title">Cài đặt hệ thống & Đồ họa 4 Mùa</h1>
+        <p class="section-sub">Tùy chỉnh không gian Xuân – Hạ – Thu – Đông và đồng bộ dữ liệu localStorage kết hợp db.json.</p>
+      </div>
+    </div>
+
+    <section class="card mb-24">
+      <div id="settings-season-controls"></div>
+    </section>
+
+    <section class="card">
+      <h3 class="mb-12">Sao lưu dữ liệu mẫu trên trình duyệt</h3>
+      <p class="text-muted mb-16" style="font-size:0.9rem;">Mọi giáo án, bài thực hành, điểm số và cấu hình chuyên đề đều lưu tự động. Bạn có thể xuất hoặc nhập bản sao lưu, hoặc khôi phục dữ liệu mẫu. Không nhập dữ liệu thật hay mật khẩu.</p>
+      <div class="flex-row">
+        <button type="button" class="btn btn-primary" id="export-db-btn">Sao lưu db.json hiện tại</button>
+        <label class="btn btn-glass" style="cursor:pointer;">Khôi phục từ tệp JSON<input type="file" id="import-db-input" accept=".json,application/json" style="display:none;"></label>
+        <button type="button" class="btn btn-danger" id="reset-db-btn">Đặt lại dữ liệu gốc</button>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

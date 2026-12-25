@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Khóa học, Chương &amp; Bài học — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-admin">
+      <div>
+        <h1 class="section-title">Quản lý Khóa học, Chương &amp; Bài học</h1>
+        <p class="section-sub">Chọn khóa học rồi chọn chương để quản lý bài học. Thứ tự được lưu trong trình duyệt này; không thay đổi cấu hình Lab hoặc bài học hiện có của Sinh viên. Chỉ dùng nội dung mẫu.</p>
+      </div>
+    </div>
+    <nav class="flex-row mb-16" aria-label="Quản trị">
+      <a class="btn btn-glass btn-sm" href="admin-dashboard.html">Điều hành</a>
+      <a class="btn btn-glass btn-sm" href="admin-users.html">Quản lý tài khoản</a>
+      <a class="btn btn-glass btn-sm" href="admin-sport-config.html">Chuyên đề &amp; Lab</a>
+    </nav>
+    <p id="admin-catalog-status" class="text-soft mb-12" role="status"></p>
+    <form id="admin-catalog-form" class="card mb-16" autocomplete="off" hidden>
+      <h2 id="admin-catalog-form-heading" class="mb-12"></h2>
+      <div class="form-group">
+        <label class="form-label" for="admin-catalog-title">Tên hiển thị</label>
+        <input class="form-input" id="admin-catalog-title" required maxlength="120">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="admin-catalog-description">Mô tả / Nội dung</label>
+        <textarea class="form-textarea" id="admin-catalog-description" rows="3" maxlength="4000"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Lưu</button>
+      <button type="button" id="admin-catalog-cancel" class="btn btn-glass">Hủy</button>
+    </form>
+    <div class="grid-3" id="admin-catalog" aria-label="Danh mục khóa học"></div>
+  </main>
+  <footer id="app-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Sinh viên — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-student role-art-featured">
+      <div>
+        <span class="badge badge-success mb-12">Không gian Sinh viên • 2 tiết / tuần</span>
+        <h1 id="student-greeting" class="section-title">Xin chào sinh viên</h1>
+        <p class="section-sub">Chọn chuyên đề để mở phòng lab mô phỏng 3D (Tiết 1) và thực hành chấm điểm trực tiếp (Tiết 2).</p>
+      </div>
+      <div class="flex-row">
+        <a class="btn btn-primary" href="student-lesson.html?topic=vectors">Vào phòng Lab 3D</a>
+        <a class="btn btn-glass" href="student-exam.html">Kiểm tra kiến thức</a>
+        <a class="btn btn-glass" href="student-progress.html">Xem tiến độ điểm</a>
+      </div>
+    </div>
+
+    <section id="student-stats-strip" class="stats-strip"></section>
+
+    <section class="mb-24">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Lộ trình 7 Chuyên đề Đại số tuyến tính</h2>
+          <p class="section-sub">Mỗi chuyên đề gồm Tiết 1 (Mô phỏng 3D) và Tiết 2 (Thực hành biến đổi & Chấm điểm thang 10).</p>
+        </div>
+      </div>
+      <div id="student-topics-grid" class="topics-grid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Đợt luyện tập & Đấu trường đang mở</h2>
+          <p class="section-sub">Cập nhật trực tiếp từ giảng viên bộ môn.</p>
+        </div>
+      </div>
+      <div id="student-tournaments-list" class="grid-2"></div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>

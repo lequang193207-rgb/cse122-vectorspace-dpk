@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng nhập — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="auth-page-wrap login-art">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="login-intro">
+        <span class="badge">Hệ thống 3 vai trò VectorSpace</span>
+        <h1 id="login-title">Đăng nhập phòng lab</h1>
+        <p class="text-soft" id="account-preview-note">Bạn có thể nhập thử email và mật khẩu mẫu. Thông tin không được gửi hoặc lưu bởi hệ thống. Để vào phòng lab, chọn một vai trò bên dưới.</p>
+      </div>
+
+      <fieldset class="login-account" aria-label="Nhập thử email và mật khẩu" aria-describedby="account-preview-note">
+        <div class="form-group">
+          <label class="form-label" for="account-email">Email tài khoản</label>
+          <input class="form-input" id="account-email" type="email" placeholder="ten@example.com" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="account-password">Mật khẩu</label>
+          <input class="form-input" id="account-password" type="password" placeholder="Nhập mật khẩu…" autocomplete="off">
+        </div>
+        <button type="button" class="btn btn-primary" disabled aria-describedby="account-preview-note">Đăng nhập vào hệ thống</button>
+      </fieldset>
+
+      <section class="login-roles" aria-labelledby="login-roles-title">
+        <h2 id="login-roles-title">Đăng nhập nhanh theo vai trò</h2>
+        <div class="quick-login-grid">
+          <button type="button" class="quick-login-btn" data-demo-role="student"><strong>Sinh viên</strong></button>
+          <button type="button" class="quick-login-btn" data-demo-role="teacher"><strong>Giảng viên</strong></button>
+          <button type="button" class="quick-login-btn" data-demo-role="admin"><strong>Quản trị viên</strong></button>
+        </div>
+        <a class="btn btn-glass login-guest" href="visitor-moves.html?topic=vectors">Vào chế độ Khách tham quan →</a>
+      </section>
+
+      <div class="login-links">
+        <a href="register.html">Tạo hồ sơ học viên</a>
+        <a href="../index.html">← Về trang chủ</a>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
