@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký tài khoản — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="auth-page-wrap login-art">
+    <section class="auth-card" aria-labelledby="register-title">
+      <div class="login-intro mb-24">
+        <span class="badge">VectorSpace</span>
+        <h1 id="register-title">Tạo hồ sơ học viên</h1>
+        <p class="text-soft">Nhập thông tin để gửi yêu cầu duyệt hồ sơ. Hồ sơ chỉ lưu trên trình duyệt này.</p>
+      </div>
+      <form id="register-form">
+        <div class="form-group">
+          <label class="form-label" for="reg-name">Tên hiển thị</label>
+          <input class="form-input" id="reg-name" type="text" placeholder="Ví dụ: Học viên 04" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-grade">Lớp học phần</label>
+          <input class="form-input" id="reg-grade" type="text" placeholder="Lớp K20-CNTT1">
+        </div>
+        <div id="register-error" class="form-error"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Tạo hồ sơ chờ duyệt</button>
+      </form>
+      <div class="mt-24 text-soft" style="font-size:0.86rem;text-align:center;">
+        Đã có tài khoản? <a href="login.html" style="color:#34d399;font-weight:600;">Quay lại đăng nhập</a>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

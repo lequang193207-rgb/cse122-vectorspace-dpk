@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông báo — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head">
+      <div>
+        <h1 class="section-title">Thông báo & Diễn đàn Hỏi đáp</h1>
+        <p class="section-sub">Cập nhật điểm chấm thực hành, lịch học và trao đổi bài tập Đại số tuyến tính cùng Giảng viên & Sinh viên.</p>
+      </div>
+    </div>
+    <section id="notifications-list" class="mb-24"></section>
+
+    <section id="forum-section">
+      <div class="section-head">
+        <div>
+          <span class="badge badge-success mb-12">Diễn đàn học tập VectorSpace</span>
+          <h2 class="section-title">Góc Hỏi đáp & Thảo luận chuyên đề</h2>
+        </div>
+      </div>
+
+      <div class="card mb-24">
+        <h3 class="mb-16">Đặt câu hỏi mới hoặc chỉnh sửa bài viết</h3>
+        <form id="forum-post-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="forum-title-input">Tiêu đề câu hỏi</label>
+              <input class="form-input" id="forum-title-input" type="text" placeholder="Ví dụ: Cách xác định số biến tự do khi giải hệ Ax = b?" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="forum-topic-select">Chuyên đề liên quan</label>
+              <select class="form-select" id="forum-topic-select"></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="forum-body-input">Nội dung chi tiết</label>
+            <textarea class="form-textarea" id="forum-body-input" rows="3" placeholder="Mô tả bài toán, bước biến đổi đang vướng mắc..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Đăng bài lên Diễn đàn</button>
+        </form>
+      </div>
+
+      <div class="course-filter-bar">
+        <input id="forum-search-input" class="form-input" type="search" placeholder="Tìm kiếm câu hỏi theo từ khóa...">
+        <select id="forum-filter-topic" class="form-select"></select>
+      </div>
+
+      <div id="forum-posts-list"></div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
