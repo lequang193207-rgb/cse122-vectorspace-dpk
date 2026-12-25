@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chấm điểm Thực hành — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-teacher">
+      <div>
+        <h1 class="section-title">Chấm điểm Bài thực hành & Trợ lý AI-3</h1>
+        <p class="section-sub">Rà soát kết quả Tiết 2 của sinh viên, dùng AI-3 chấm tự luận theo đáp án ma trận và xuất bảng điểm lớp.</p>
+      </div>
+      <button type="button" id="teacher-export-csv" class="btn btn-glass">Xuất bảng điểm lớp (.csv)</button>
+    </div>
+
+    <section class="card mb-24" id="ai3-grading-panel">
+      <div class="flex-between mb-12">
+        <div>
+          <span class="badge badge-success mb-12">AI-3 • Chấm tự luận & Gợi ý phản hồi</span>
+          <h3>Trợ lý AI chấm bài tự luận theo đáp án ma trận</h3>
+          <p class="text-soft mt-12" style="font-size:0.86rem;">Quy trình chuẩn: Input → Validation → Processing → Result → Explanation → Accept / Edit / Reject → Save.</p>
+        </div>
+        <button type="button" id="ai3-fill-sample" class="btn btn-glass btn-sm">Nạp bài mẫu tự luận</button>
+      </div>
+
+      <div id="ai3-pipeline-steps" class="ai-pipeline-steps">
+        <span class="ai-step-pill is-active" data-ai-step="input">1. Input</span>
+        <span class="ai-step-pill" data-ai-step="validation">2. Validation</span>
+        <span class="ai-step-pill" data-ai-step="processing">3. Processing</span>
+        <span class="ai-step-pill" data-ai-step="result">4. Result</span>
+        <span class="ai-step-pill" data-ai-step="explanation">5. Explanation</span>
+        <span class="ai-step-pill" data-ai-step="decision">6. Accept/Edit/Reject</span>
+        <span class="ai-step-pill" data-ai-step="save">7. Save</span>
+      </div>
+
+      <form id="ai3-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="ai3-submission-select">Chọn bài nộp của Sinh viên</label>
+            <select class="form-select" id="ai3-submission-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ai3-expected-matrix">Đáp án ma trận chuẩn (các hàng cách nhau bởi dấu chấm phẩy ;)</label>
+            <input class="form-input" id="ai3-expected-matrix" type="text" value="2 1 0; 0 1.5 1; 0 0 1" required>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="ai3-student-matrix">Ma trận kết quả trong bài làm của Sinh viên</label>
+            <input class="form-input" id="ai3-student-matrix" type="text" placeholder="Ví dụ: 2 1 0; 0 1.5 1; 0 0 1">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ai3-student-essay">Lời giải tự luận & lập luận biến đổi của Sinh viên</label>
+            <textarea class="form-textarea" id="ai3-student-essay" rows="2" placeholder="Nhập các bước khử Gauss, tính định thức, kết luận khả nghịch..."></textarea>
+          </div>
+        </div>
+
+        <div class="flex-between">
+          <label class="toggle-switch" style="font-size:0.84rem;">
+            <input type="checkbox" id="ai3-simulate-fail">
+            <span>Thử trạng thái AI thiếu dữ liệu / không chắc chắn</span>
+          </label>
+          <button type="submit" class="btn btn-primary">Phân tích & Gợi ý chấm điểm AI-3</button>
+        </div>
+      </form>
+
+      <div id="ai3-output-slot"></div>
+    </section>
+
+    <section class="card">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sinh viên</th>
+              <th>Chuyên đề & Chế độ</th>
+              <th>Điểm hệ thống</th>
+              <th>Điểm Giảng viên</th>
+              <th>Nhận xét kỹ thuật</th>
+              <th>Lưu</th>
+            </tr>
+          </thead>
+          <tbody id="grading-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>
