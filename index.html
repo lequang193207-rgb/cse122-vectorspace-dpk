@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VectorSpace — Phòng Lab Đại số Tuyến tính 3D</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <section class="hero-banner">
+      <svg class="hero-svg-bg" viewBox="0 0 1200 460" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#e2e8f0" stroke-width="1" fill="none" opacity="0.45">
+          <path d="M0 360 L1200 80"/>
+          <path d="M0 280 L1200 20"/>
+          <path d="M120 460 L780 0"/>
+          <path d="M420 460 L1080 0"/>
+          <ellipse cx="880" cy="230" rx="220" ry="110" transform="rotate(-14 880 230)" stroke="#34d399" stroke-width="2"/>
+          <circle cx="880" cy="230" r="8" fill="#fde047"/>
+        </g>
+      </svg>
+      <div class="hero-banner-grid">
+        <div>
+          <span class="badge">Phòng Lab VectorSpace • 7 Chuyên đề • 14 Mô phỏng 3D</span>
+          <h1 class="hero-title">Chạm vào không gian Đại số tuyến tính bằng mô phỏng 3D sống động</h1>
+          <p class="hero-lead">VectorSpace biến từng chuyên đề Vector, Ma trận, Định thức, Hệ phương trình, Không gian con, Ánh xạ tuyến tính và Trị riêng thành một phòng lab nghệ thuật liền khối — trực quan từng pha biến đổi, thực hành webcam/ma trận và chấm điểm ngay trong giờ học.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="pages/vector-visual.html?topic=vectors">Khám phá sân khấu 3D ngay</a>
+            <a class="btn btn-glass" href="pages/login.html">Trải nghiệm 3 vai trò</a>
+            <a class="btn btn-glass" href="pages/courses.html">Xem trọn bộ 7 chuyên đề</a>
+          </div>
+        </div>
+        <div class="glass-card">
+          <h3 class="mb-12">Cấu trúc 2 tiết / tuần chuẩn mực</h3>
+          <div class="mb-16">
+            <span class="badge badge-success mb-12">Tiết 1</span>
+            <p class="text-muted" style="font-size:0.9rem;">Phân tích cấu trúc & Mô phỏng 3D tương tác: xoay 360°, 3 góc máy nhanh, tua 3 pha màu kèm vòng cung đo góc và phụ đề kỹ thuật.</p>
+          </div>
+          <div>
+            <span class="badge badge-warn mb-12">Tiết 2</span>
+            <p class="text-muted" style="font-size:0.9rem;">Thực hành biến đổi & Chấm điểm: soi vở bằng webcam hoặc bảng ma trận mô phỏng, bấm giờ, checklist từng bước và lưu điểm thang 10.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="home-stats-strip" class="stats-strip"></section>
+
+    <section id="funfacts-host"></section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">7 Thế giới Không gian Đại số Tuyến tính</h2>
+          <p class="section-sub">Bấm vào từng chuyên đề để bước vào khung ảnh nghệ thuật liền một khối với ánh sáng, lưới 3D và bảng phân tích đồng bộ 100%.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="pages/courses.html">Mở danh mục chi tiết →</a>
+      </div>
+      <div id="home-topics-grid" class="topics-grid"></div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/modules/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/modules/visitor.js"></script>
+</body>
+</html>
