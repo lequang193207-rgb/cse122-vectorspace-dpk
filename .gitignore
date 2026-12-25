@@ -1,0 +1,15 @@
+# Hệ điều hành & trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+
+# Đầu ra build & triển khai (không thuộc mã nguồn)
+dist/
+*.qoder.site
+
+# Bảng công việc nội bộ
+trello-board.html

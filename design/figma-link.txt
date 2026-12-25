@@ -1,0 +1,9 @@
+BẢN MÔ PHỎNG THIẾT KẾ — VECTORSPACE (BTL-02)
+
+- Bản mô phỏng Figma/Canva: (nhóm cập nhật liên kết trước khi nộp)
+- Demo trực tuyến: https://vectorspace-3d-j8z5skfywac.qoder.website
+- Ảnh minh hoạ giao diện 3 vai trò: assets/student.webp, assets/teacher.webp, assets/admin.webp
+- Ảnh phòng lab / đăng nhập: assets/lab.webp, assets/login.webp
+- Biểu tượng 7 chuyên đề: assets/vectors.svg, assets/matrices.svg, assets/determinants.svg,
+  assets/linear-systems.svg, assets/subspaces.svg, assets/linear-maps.svg, assets/eigenvalues.svg
+- Danh mục mockup từng màn hình: design/mockups/README.md
