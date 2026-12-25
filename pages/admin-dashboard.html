@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều hành Quản trị viên — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-admin role-art-featured">
+      <div>
+        <span class="badge badge-success mb-12">Trung tâm Quản trị VectorSpace</span>
+        <h1 class="section-title">Điều hành Hệ thống & Giao diện 4 Mùa</h1>
+        <p class="section-sub">Chuyển đổi hiệu ứng Xuân – Hạ – Thu – Đông toàn hệ thống, quản lý tài khoản và cấu hình Bản đồ Lab 3D.</p>
+      </div>
+      <div class="flex-row">
+        <a class="btn btn-primary" href="admin-users.html">Quản lý tài khoản</a>
+        <a class="btn btn-glass" href="admin-courses.html">Quản lý khóa học</a>
+        <a class="btn btn-glass" href="admin-sport-config.html">Cấu hình chuyên đề &amp; Lab</a>
+        <button type="button" id="admin-export-db" class="btn btn-outline">Xuất db.json</button>
+      </div>
+    </div>
+
+    <section id="admin-stats-strip" class="stats-strip"></section>
+
+    <section class="card mb-24">
+      <div id="admin-season-controls"></div>
+    </section>
+
+    <section class="card mb-24">
+      <div class="flex-between mb-16">
+        <div>
+          <h3>Cấu hình Tính năng Sinh viên & Báo cáo Toàn hệ thống</h3>
+          <p class="text-soft" style="font-size:0.86rem;">Bật/tắt nhanh các tiện ích trên màn hình Sinh viên và theo dõi mức độ hoạt động theo từng chuyên đề.</p>
+        </div>
+        <div class="flex-row" id="admin-feature-toggles"></div>
+      </div>
+      <div id="admin-system-report" class="grid-3"></div>
+    </section>
+
+    <section class="card mb-24">
+      <div class="flex-between mb-16">
+        <div>
+          <h3>Thông báo &amp; Vận hành dữ liệu</h3>
+          <p class="text-soft" style="font-size:0.86rem;">Gửi thông báo hiển thị ở trang Thông báo của Sinh viên / Giảng viên; xuất, khôi phục hoặc đặt lại dữ liệu đang lưu trong trình duyệt này.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h4 class="mb-12">Gửi thông báo</h4>
+          <form id="admin-notice-form" autocomplete="off">
+            <div class="form-group">
+              <label class="form-label" for="an-title">Tiêu đề</label>
+              <input class="form-input" id="an-title" maxlength="120" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="an-message">Nội dung</label>
+              <textarea class="form-textarea" id="an-message" rows="3" maxlength="500" required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="an-target">Gửi đến</label>
+              <select class="form-select" id="an-target">
+                <option value="all">Tất cả</option>
+                <option value="student">Sinh viên</option>
+                <option value="teacher">Giảng viên</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Gửi thông báo</button>
+          </form>
+        </div>
+        <div>
+          <h4 class="mb-12">Sao lưu &amp; khôi phục dữ liệu trình duyệt</h4>
+          <p class="text-soft mb-12" style="font-size:0.86rem;">Dữ liệu gồm tài khoản mẫu, chuyên đề, khóa học, bài giảng, giáo án và bài nộp đang lưu trên trình duyệt này.</p>
+          <div class="flex-row">
+            <button type="button" id="admin-export-csv" class="btn btn-glass">Xuất bảng điểm CSV</button>
+            <label class="btn btn-glass" style="cursor:pointer;">Khôi phục từ tệp JSON<input type="file" id="admin-import-db" accept=".json,application/json" style="display:none;"></label>
+            <button type="button" id="admin-reset-db" class="btn btn-danger">Đặt lại dữ liệu gốc</button>
+          </div>
+          <p id="admin-data-status" class="text-soft mt-12" role="status" style="font-size:0.84rem;"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <a class="card" href="admin-users.html">
+        <h3 class="mb-12">Quản lý Tài khoản & Truy cập nhanh</h3>
+        <p class="text-muted" style="font-size:0.9rem;">Tạo, sửa, duyệt, vô hiệu hóa và xóa tài khoản Sinh viên / Giảng viên, gán lớp học phần và dùng nút "Truy cập tài khoản" để kiểm tra giao diện trực tiếp.</p>
+      </a>
+      <a class="card" href="admin-sport-config.html">
+        <h3 class="mb-12">Cấu hình Chuyên đề & Bản đồ Lab SVG</h3>
+        <p class="text-muted" style="font-size:0.9rem;">Chỉnh định mức 2 tiết/tuần, bảng màu chủ đề, phạm vi tọa độ X/Y/Z và công cụ trên Bản đồ không gian SVG đồng bộ sang Sinh viên.</p>
+      </a>
+      <a class="card" href="admin-courses.html">
+        <h3 class="mb-12">Quản lý Khóa học, Chương &amp; Bài học</h3>
+        <p class="text-muted" style="font-size:0.9rem;">Thêm, sửa, sắp xếp thứ tự và xóa khóa học, chương, bài học trong danh mục lưu trên trình duyệt.</p>
+      </a>
+      <a class="card" href="grading.html">
+        <h3 class="mb-12">Chấm bài đã nộp</h3>
+        <p class="text-muted" style="font-size:0.9rem;">Xem bài làm Sinh viên nộp từ trang Giáo trình và lưu điểm, nhận xét trực tiếp.</p>
+      </a>
+    </div>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>
