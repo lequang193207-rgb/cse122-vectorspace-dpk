@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7 Chuyên đề Đại số tuyến tính — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <section class="card mb-24" aria-labelledby="course-title"><div class="catalog-art"><span class="badge mb-12">Học phần mẫu</span><h1 id="course-title">Đại số tuyến tính</h1><p class="text-soft mt-12">7 chuyên đề · 14 mô phỏng · 2 tiết mỗi tuần.</p></div><div id="course-outline" class="mt-12"></div></section>
+    <div class="section-head">
+      <div>
+        <span class="badge mb-12">Thư viện học tập • Định mức 2 tiết / tuần</span>
+        <h1 class="section-title">Chọn một điểm bắt đầu — 7 Khóa chuyên đề Đại số tuyến tính</h1>
+        <p class="section-sub">Từ phép cộng vector đầu tiên đến những biến đổi không gian 3D. Tìm nhanh theo tên chuyên đề hoặc lọc theo học kỳ.</p>
+      </div>
+      <a class="btn btn-primary" href="visitor-moves.html?topic=vectors">Mở sân khấu 3D ngay</a>
+    </div>
+
+    <div class="course-filter-bar">
+      <input id="course-search-input" class="form-input" type="search" placeholder="Tìm khóa học hoặc nội dung chuyên đề (vd: Ma trận, Gauss, Định thức, Trị riêng)...">
+      <select id="course-semester-select" class="form-select">
+        <option value="all">Tất cả học kỳ</option>
+        <option value="HKI">Học kỳ I (Chuyên đề 1–4)</option>
+        <option value="HKII">Học kỳ II (Chuyên đề 5–7)</option>
+      </select>
+    </div>
+
+    <section id="visitor-topics-grid" class="topics-grid"></section>
+
+    <section id="dstt-lectures-section" class="mt-24" aria-labelledby="dstt-lectures-heading"></section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/lectures-data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiến độ & Điểm số — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-student">
+      <div>
+        <h1 class="section-title">Tiến độ Học tập, Thành tích & Bảng điểm</h1>
+        <p class="section-sub">Theo dõi độ thành thạo từng chuyên đề, huy hiệu đạt thực tế và xuất bảng điểm CSV.</p>
+      </div>
+      <div class="flex-row">
+        <button type="button" id="student-export-csv" class="btn btn-glass">Xuất bảng điểm (.csv)</button>
+        <a class="btn btn-primary" href="student-lesson.html">Tiếp tục thực hành Lab 3D</a>
+      </div>
+    </div>
+
+    <section class="card mb-24">
+      <div class="flex-between mb-16">
+        <h3>Thành tích đạt được (tính từ kết quả thực tế)</h3>
+        <span id="achievement-count-badge" class="badge badge-success">0 / 5 huy hiệu</span>
+      </div>
+      <div id="student-achievements-grid" class="grid-3"></div>
+    </section>
+
+    <section id="topic-mastery-grid" class="grid-3 mb-24"></section>
+
+    <section class="card">
+      <h3 class="mb-16">Lịch sử chấm điểm các buổi học</h3>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Ngày</th>
+              <th>Chuyên đề & Mô phỏng</th>
+              <th>Checklist</th>
+              <th>Điểm tự động</th>
+              <th>Điểm Giảng viên</th>
+              <th>Nhận xét kỹ thuật</th>
+            </tr>
+          </thead>
+          <tbody id="progress-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>
