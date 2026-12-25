@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Giáo án 2 tiết/tuần — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-teacher">
+      <div>
+        <h1 class="section-title">Quản lý Bài giảng theo Tuần (2 tiết / tuần)</h1>
+        <p class="section-sub">Thiết kế giáo án phân tách rõ Tiết 1 (Phân tích cấu trúc & Mô phỏng 3D) và Tiết 2 (Thực hành biến đổi & Chấm điểm).</p>
+      </div>
+    </div>
+
+    <section class="card mb-24">
+      <h3 class="mb-16">Thêm / Cập nhật Giáo án Tuần</h3>
+      <form id="lesson-plan-form">
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="lp-title">Tiêu đề bài giảng tuần</label>
+            <input class="form-input" id="lp-title" type="text" placeholder="Ví dụ: Tuần 4: Phép chuyển vị & Ma trận nghịch đảo" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="lp-topic">Chuyên đề</label>
+            <select class="form-select" id="lp-topic"></select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="lp-week">Tuần học</label>
+              <input class="form-input" id="lp-week" type="number" min="1" max="35" value="1" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lp-grade">Lớp học phần</label>
+              <select class="form-select" id="lp-grade">
+                <option value="Lớp ĐSTT-01">Lớp ĐSTT-01</option>
+                <option value="Lớp ĐSTT-02" selected>Lớp ĐSTT-02</option>
+                <option value="Lớp ĐSTT-03">Lớp ĐSTT-03</option>
+                <option value="Đại cương">Đại cương</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card">
+            <div class="form-group">
+              <label class="form-label" for="lp-s1-title">Tiêu đề Tiết 1 (Mô phỏng 3D)</label>
+              <input class="form-input" id="lp-s1-title" type="text" value="Tiết 1: Phân tích cấu trúc & Mô phỏng 3D" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="lp-s1-content">Nội dung triển khai Tiết 1</label>
+              <textarea class="form-textarea" id="lp-s1-content" rows="3" placeholder="Mô tả hoạt động chiếu mô phỏng 3D, phân tích 3 pha..." required></textarea>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="form-group">
+              <label class="form-label" for="lp-s2-title">Tiêu đề Tiết 2 (Thực hành & Chấm điểm)</label>
+              <input class="form-input" id="lp-s2-title" type="text" value="Tiết 2: Thực hành biến đổi & Chấm điểm" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="lp-s2-content">Nội dung triển khai Tiết 2</label>
+              <textarea class="form-textarea" id="lp-s2-content" rows="3" placeholder="Mô tả bài thực hành bảng ma trận / webcam và tiêu chí chấm điểm..." required></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16">
+          <button type="submit" class="btn btn-primary">Lưu giáo án tuần (2 tiết/tuần)</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="lesson-plan-list"></section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>
