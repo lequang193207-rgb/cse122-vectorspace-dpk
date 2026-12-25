@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng điều khiển Giảng viên — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-teacher role-art-featured">
+      <div>
+        <span class="badge badge-warn mb-12">Không gian Giảng dạy • 2 tiết / tuần</span>
+        <h1 id="teacher-greeting" class="section-title">Xin chào Giảng viên</h1>
+        <p class="section-sub">Điều phối giáo án tuần (Tiết 1 - Tiết 2), kịch bản mô phỏng 3D, chấm điểm thực hành và đấu trường lớp học.</p>
+      </div>
+      <div class="flex-row">
+        <a class="btn btn-primary" href="teacher-lesson-plan.html">Soạn giáo án 2 tiết</a>
+        <a class="btn btn-glass" href="teacher-skill-grading.html">Chấm điểm thực hành</a>
+      </div>
+    </div>
+
+    <section id="teacher-stats-strip" class="stats-strip"></section>
+
+    <div class="grid-3 mb-24">
+      <a class="card" href="teacher-lesson-plan.html">
+        <h3 class="mb-12">Giáo án theo tuần</h3>
+        <p class="text-soft" style="font-size:0.88rem;">Thêm, sửa, xóa bài giảng theo lớp học phần và tách rõ Tiết 1 (3D) - Tiết 2 (Thực hành).</p>
+      </a>
+      <a class="card" href="teacher-move-video.html">
+        <h3 class="mb-12">Kịch bản Mô phỏng 3D</h3>
+        <p class="text-soft" style="font-size:0.88rem;">Quản lý công thức, độ khó và phụ đề kỹ thuật 3 pha cho từng mô phỏng Three.js.</p>
+      </a>
+      <a class="card" href="teacher-tournament.html">
+        <h3 class="mb-12">Đề kiểm tra & Đấu trường</h3>
+        <p class="text-soft" style="font-size:0.88rem;">Tạo đề kiểm tra kiến thức đồng bộ sang Sinh viên, mở đợt luyện tập và gửi thông báo lớp.</p>
+      </a>
+    </div>
+
+    <section class="card mb-24">
+      <div class="flex-between mb-16">
+        <div>
+          <h3>Thống kê lớp học & Phân bố điểm theo chuyên đề</h3>
+          <p class="text-soft" style="font-size:0.86rem;">Theo dõi điểm trung bình từng chuyên đề và phát hiện sớm sinh viên cần hỗ trợ thêm.</p>
+        </div>
+      </div>
+      <div id="teacher-class-stats" class="grid-3"></div>
+    </section>
+
+    <section class="card">
+      <div class="flex-between mb-16">
+        <h3>Bài thực hành gần đây của sinh viên</h3>
+        <a class="btn btn-outline btn-sm" href="teacher-skill-grading.html">Mở bảng chấm điểm đầy đủ →</a>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sinh viên</th>
+              <th>Chuyên đề</th>
+              <th>Điểm tự động</th>
+              <th>Trạng thái chấm</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-recent-subs"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>

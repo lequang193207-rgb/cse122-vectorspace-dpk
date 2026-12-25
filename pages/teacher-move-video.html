@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Kịch bản Mô phỏng 3D — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-teacher">
+      <div>
+        <h1 class="section-title">Quản lý Kịch bản Mô phỏng 3D</h1>
+        <p class="section-sub">Biên tập phụ đề kỹ thuật 3 pha và công thức hiển thị trên sân khấu Three.js.</p>
+      </div>
+    </div>
+
+    <section class="card mb-24">
+      <h3 class="mb-16">Thêm / Chỉnh sửa Kịch bản 3D</h3>
+      <form id="sim-manager-form">
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="sim-title">Tên kịch bản mô phỏng</label>
+            <input class="form-input" id="sim-title" type="text" placeholder="Ví dụ: Biến đổi trực giao bảo toàn độ dài" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sim-topic">Chuyên đề</label>
+            <select class="form-select" id="sim-topic"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sim-key">Mã hoạt ảnh Three.js</label>
+            <select class="form-select" id="sim-key">
+              <option value="vec-parallelogram">vec-parallelogram (Hình bình hành)</option>
+              <option value="vec-projection">vec-projection (Phép chiếu 3D)</option>
+              <option value="mat-transform">mat-transform (Xoay & co giãn 3x3)</option>
+              <option value="mat-transpose">mat-transpose (Chuyển vị A^T)</option>
+              <option value="det-volume">det-volume (Thể tích det(A))</option>
+              <option value="det-singular">det-singular (Suy biến det=0)</option>
+              <option value="sys-unique">sys-unique (Giao 3 mặt phẳng)</option>
+              <option value="sys-infinite">sys-infinite (Chùm mặt phẳng)</option>
+              <option value="sub-span">sub-span (Mặt phẳng span)</option>
+              <option value="sub-gram-schmidt">sub-gram-schmidt (Gram-Schmidt)</option>
+              <option value="map-ellipsoid">map-ellipsoid (Cầu → Elipsoid)</option>
+              <option value="map-reflection">map-reflection (Phản xạ gương)</option>
+              <option value="eig-invariant">eig-invariant (Trục vector riêng)</option>
+              <option value="eig-power">eig-power (Lũy thừa ma trận)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="sim-formula">Công thức trọng tâm</label>
+            <input class="form-input" id="sim-formula" type="text" placeholder="A · v = λ · v" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sim-diff">Mức độ</label>
+            <select class="form-select" id="sim-diff">
+              <option value="Cơ bản">Cơ bản</option>
+              <option value="Trung bình">Trung bình</option>
+              <option value="Nâng cao">Nâng cao</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="sim-p1">Phụ đề Pha 1 (Thiết lập đầu vào)</label>
+            <textarea class="form-textarea" id="sim-p1" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sim-p2">Phụ đề Pha 2 (Biến đổi & Phát sinh)</label>
+            <textarea class="form-textarea" id="sim-p2" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sim-p3">Phụ đề Pha 3 (Kết luận & Bất biến)</label>
+            <textarea class="form-textarea" id="sim-p3" rows="2" required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Lưu kịch bản mô phỏng 3D</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kịch bản & Công thức</th>
+              <th>Chuyên đề</th>
+              <th>Mã hoạt ảnh</th>
+              <th>Mức độ</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="sim-manager-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>

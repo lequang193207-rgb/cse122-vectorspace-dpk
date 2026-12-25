@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đấu trường & Thông báo — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head">
+      <div>
+        <h1 class="section-title">Quản lý Đề kiểm tra, Đấu trường & Thông báo</h1>
+        <p class="section-sub">Tạo đề kiểm tra kiến thức đồng bộ trực tiếp sang trang Kiểm tra của sinh viên, tổ chức đấu trường và phát thông báo.</p>
+      </div>
+    </div>
+
+    <section class="card mb-24">
+      <div class="flex-between mb-16">
+        <div>
+          <span class="badge badge-warn mb-12">Đồng bộ trực tiếp sang trang Kiểm tra của Sinh viên</span>
+          <h3>Tạo Đề kiểm tra kiến thức mới</h3>
+        </div>
+      </div>
+      <form id="teacher-exam-form">
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="tex-title">Tên đề kiểm tra</label>
+            <input class="form-input" id="tex-title" type="text" placeholder="Ví dụ: Đề 7 · Kiểm tra nhanh Hạng & Hệ PTTT" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tex-topic">Chuyên đề</label>
+            <select class="form-select" id="tex-topic"></select>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="tex-level">Mức độ</label>
+              <select class="form-select" id="tex-level">
+                <option value="Cơ bản">Cơ bản</option>
+                <option value="Trung bình">Trung bình</option>
+                <option value="Nâng cao">Nâng cao</option>
+                <option value="Tổng hợp">Tổng hợp</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tex-mins">Thời gian (phút)</label>
+              <input class="form-input" id="tex-mins" type="number" min="5" max="60" value="10" required>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="tex-q1">Câu hỏi 1</label>
+            <input class="form-input" id="tex-q1" type="text" placeholder="Nhập nội dung câu hỏi tự kiểm tra..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tex-opts1">4 đáp án (cách nhau bằng dấu chấm phẩy ; — đáp án đầu tiên là đáp án đúng)</label>
+            <input class="form-input" id="tex-opts1" type="text" placeholder="Đáp án đúng; Phương án B; Phương án C; Phương án D" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tex-exp1">Giải thích chi tiết sau khi sinh viên nộp bài</label>
+          <input class="form-input" id="tex-exp1" type="text" placeholder="Giải thích ngắn gọn lý do đáp án đúng..." required>
+        </div>
+        <button type="submit" class="btn btn-primary">Xuất bản đề sang trang Sinh viên</button>
+      </form>
+      <div id="teacher-exam-list" class="mt-16"></div>
+    </section>
+
+    <div class="grid-2 mb-24">
+      <section class="card">
+        <h3 class="mb-16">Tạo Đợt luyện tập / Đấu trường mới</h3>
+        <form id="tournament-form">
+          <div class="form-group">
+            <label class="form-label" for="tour-title">Tên đợt luyện tập</label>
+            <input class="form-input" id="tour-title" type="text" placeholder="Đấu trường Giải hệ Gauss-Jordan" required>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="tour-topic">Chuyên đề trọng tâm</label>
+              <select class="form-select" id="tour-topic"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tour-grade">Lớp học phần tham gia</label>
+              <input class="form-input" id="tour-grade" type="text" value="Đại số tuyến tính" required>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label" for="tour-start">Ngày bắt đầu</label>
+              <input class="form-input" id="tour-start" type="date" value="2026-12-28" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tour-end">Ngày kết thúc</label>
+              <input class="form-input" id="tour-end" type="date" value="2027-01-10" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="tour-status">Trạng thái</label>
+              <select class="form-select" id="tour-status">
+                <option value="Đang mở đăng ký">Đang mở đăng ký</option>
+                <option value="Sắp diễn ra">Sắp diễn ra</option>
+                <option value="Đang thi đấu">Đang thi đấu</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tour-desc">Mô tả thể lệ thực hành</label>
+            <textarea class="form-textarea" id="tour-desc" rows="3" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Phát hành đợt luyện tập</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3 class="mb-16">Gửi Thông báo nhanh tới Lớp học</h3>
+        <form id="broadcast-noti-form">
+          <div class="form-group">
+            <label class="form-label" for="noti-title">Tiêu đề thông báo</label>
+            <input class="form-input" id="noti-title" type="text" placeholder="Nhắc lịch thực hành Tiết 2 tuần này" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="noti-role">Đối tượng nhận</label>
+            <select class="form-select" id="noti-role">
+              <option value="student">Tất cả Sinh viên</option>
+              <option value="all">Toàn hệ thống</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="noti-body">Nội dung thông báo</label>
+            <textarea class="form-textarea" id="noti-body" rows="5" placeholder="Nhập dặn dò chuẩn bị vở ghi hoặc bài tập ma trận..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Phát thông báo ngay</button>
+        </form>
+      </section>
+    </div>
+
+    <section id="tournament-list"></section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/teacher.js"></script>
+</body>
+</html>
