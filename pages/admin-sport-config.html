@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu hình Chuyên đề & Bản đồ Lab SVG — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <div class="section-head role-art role-admin">
+      <div>
+        <h1 class="section-title">Cấu hình Chuyên đề & Bản đồ Không gian Lab SVG</h1>
+        <p class="section-sub">Thêm/sửa/xóa chuyên đề, định mức 2 tiết/tuần và thiết lập phạm vi tọa độ, công cụ trên Bản đồ SVG đồng bộ trực tiếp sang màn hình Sinh viên.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 mb-24">
+      <section class="card">
+        <h3 class="mb-16">Biên tập Chuyên đề & Không gian Lab</h3>
+        <form id="admin-topic-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="at-id">Mã định danh (ID)</label>
+              <input class="form-input" id="at-id" type="text" placeholder="vectors" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="at-lessons">Định mức (tiết/tuần)</label>
+              <input class="form-input" id="at-lessons" type="number" min="1" max="6" value="2" required>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="at-name">Tên chuyên đề</label>
+              <input class="form-input" id="at-name" type="text" placeholder="Vector & Không gian Rn" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="at-short">Tên ngắn</label>
+              <input class="form-input" id="at-short" type="text" placeholder="Vector & Rn" required>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="at-week">Tuần áp dụng</label>
+              <input class="form-input" id="at-week" type="text" value="Tuần 1 - 2">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="at-level">Học kỳ & Trình độ</label>
+              <select class="form-select" id="at-level">
+                <option value="HKI • Nhập môn">HKI • Nhập môn</option>
+                <option value="HKI • Cơ sở">HKI • Cơ sở</option>
+                <option value="HKII • Nâng cao">HKII • Nâng cao</option>
+                <option value="HKII • Đại cương">HKII • Đại cương</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="at-desc">Mô tả chuyên đề</label>
+            <textarea class="form-textarea" id="at-desc" rows="2"></textarea>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label" for="at-bg-start">Màu nền đầu</label>
+              <input class="form-input" id="at-bg-start" type="color" value="#064e3b" style="height:42px;padding:4px;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="at-bg-end">Màu nền cuối</label>
+              <input class="form-input" id="at-bg-end" type="color" value="#059669" style="height:42px;padding:4px;">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="at-accent">Màu nhấn 3D</label>
+              <input class="form-input" id="at-accent" type="color" value="#34d399" style="height:42px;padding:4px;">
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <label class="form-label">Trục X (Min / Max)</label>
+              <div class="flex-row">
+                <input class="form-input" id="at-xmin" type="number" value="-5" style="width:46%;">
+                <input class="form-input" id="at-xmax" type="number" value="5" style="width:46%;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Trục Y (Min / Max)</label>
+              <div class="flex-row">
+                <input class="form-input" id="at-ymin" type="number" value="-5" style="width:46%;">
+                <input class="form-input" id="at-ymax" type="number" value="5" style="width:46%;">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Trục Z (Min / Max)</label>
+              <div class="flex-row">
+                <input class="form-input" id="at-zmin" type="number" value="-5" style="width:46%;">
+                <input class="form-input" id="at-zmax" type="number" value="5" style="width:46%;">
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label" for="at-step">Bước lưới tọa độ</label>
+              <input class="form-input" id="at-step" type="number" step="0.5" min="0.5" value="1">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="at-tools">Công cụ Lab (phân cách bởi dấu phẩy)</label>
+              <input class="form-input" id="at-tools" type="text" value="Thước đo góc 3D, Lưới chiếu trực giao">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Lưu & Đồng bộ sang Sinh viên</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3 class="mb-12">Xem trước Bản đồ Không gian Lab SVG</h3>
+        <p class="text-soft mb-16" style="font-size:0.88rem;">Mọi thay đổi về phạm vi X/Y/Z, bước lưới và màu nhấn hiển thị trực tiếp ở đây và đồng bộ sang <code>pages/student-lesson.html</code>.</p>
+        <div id="admin-lab-map-preview" class="lab-map-svg-box"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Chuyên đề</th>
+              <th>Định mức</th>
+              <th>Phạm vi Không gian Lab</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="admin-topics-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/admin.js"></script>
+</body>
+</html>
