@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiểm tra kiến thức — VectorSpace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <header id="app-header"></header>
+  <main class="page-shell">
+    <section id="exam-center">
+      <div class="section-head role-art role-student">
+        <div>
+          <span class="badge badge-warn mb-12">Kiểm tra kiến thức • Thang điểm 10</span>
+          <h1 class="section-title">Thử sức với kiến thức đã học</h1>
+          <p class="section-sub">Chọn đề theo chương hoặc đề tổng hợp. Điểm và giải thích từng câu được lưu tự động vào Tiến độ học tập.</p>
+        </div>
+        <div class="flex-row">
+          <a class="btn btn-glass" href="student-dashboard.html">← Bảng học tập</a>
+          <a class="btn btn-primary" href="student-progress.html">Xem bảng điểm</a>
+        </div>
+      </div>
+
+      <div class="course-filter-bar" style="grid-template-columns:1fr 260px;align-items:center;">
+        <div id="exam-filter-pills" class="exam-filter-pills" style="margin-bottom:0;"></div>
+        <select id="exam-topic-filter" class="form-select"></select>
+      </div>
+      <div id="exam-cards-grid" class="exam-grid"></div>
+    </section>
+  </main>
+  <footer id="app-footer"></footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/modules/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/modules/student.js"></script>
+</body>
+</html>
