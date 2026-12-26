@@ -1,4 +1,4 @@
-# Phân công công việc — Nhóm DPK (Team 02)
+# Phân công công việc — Nhóm 02 (Team 02)
 
 Đề tài: **BTL-02 — VectorSpace: Hệ thống hỗ trợ giảng dạy và học tập môn Đại số tuyến tính**
 Cập nhật: 25/12/2026

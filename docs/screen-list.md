@@ -1,6 +1,6 @@
 # Bảng kiểm kê màn hình bắt buộc — VectorSpace (BTL-02)
 
-> Nhóm DPK (Team 02) · Cập nhật: 25/12/2026
+> Nhóm 02 (Team 02) · Cập nhật: 25/12/2026
 > Ký hiệu CRUD: **C** = Create, **R** = Read, **U** = Update, **D** = Delete.
 
 ## 1. Màn hình theo vai trò

@@ -2,7 +2,7 @@
 
 - **Tên đề tài:** BTL-02 — VectorSpace: Hệ thống hỗ trợ giảng dạy và học tập môn Đại số tuyến tính
 - **Học phần:** CSE122
-- **Nhóm:** DPK — Team 02
+- **Nhóm:** Nhóm 02 — Team 02
 - **Thành viên:** Vũ Thành Đạt (SV1), Dương Đức Phong (SV2), Nguyễn Đăng Đức Khiêm (SV3)
 
 ## 1. Bối cảnh & mục tiêu

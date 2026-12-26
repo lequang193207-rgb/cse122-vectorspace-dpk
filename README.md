@@ -1,6 +1,6 @@
 # VectorSpace — Phòng Lab Đại số Tuyến tính 3D
 
-Hệ thống hỗ trợ giảng dạy và học tập môn **Đại số tuyến tính** (CSE122 — BTL-02), nhóm **DPK** (Team 02).
+Hệ thống hỗ trợ giảng dạy và học tập môn **Đại số tuyến tính** (CSE122 — BTL-02), **Nhóm 02** (Team 02).
 
 - **Demo trực tuyến:** https://vectorspace-3d-j8z5skfywac.qoder.website
 - **Bảng kiểm kê màn hình:** [docs/screen-list.md](docs/screen-list.md)
@@ -107,4 +107,4 @@ Khuyến nghị cách 1:
 
 ## Giấy phép
 
-Đồ án học phần CSE122 — Nhóm DPK (Team 02).
+Đồ án học phần CSE122 — Nhóm 02 (Team 02).
