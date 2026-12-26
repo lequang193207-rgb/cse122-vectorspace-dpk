@@ -1,4 +1,4 @@
-# Phân công công việc — Nhóm DPK (Team 02)
+# Phân công công việc — Nhóm 02 (Team 02)
 
 Đề tài: **BTL-02 — VectorSpace: Hệ thống hỗ trợ giảng dạy và học tập môn Đại số tuyến tính**
 Cập nhật: 25/12/2026
@@ -71,14 +71,12 @@ Mỗi thành viên tự hoàn thành ít nhất một luồng end-to-end và gi�
 - **Commit (Conventional Commits):** `feat:`, `fix:`, `style:`, `refactor:`, `docs:` — không dùng commit “update / done / final / fix code”, không spam commit.
 - **Nhánh đã dùng:**
 
-| Nhánh | Nội dung | PR | Trạng thái |
-|---|---|---|---|
-| `feature/sv2-mock-api` | Mock API: `db.json` + `js/api.js` | #1 | Đã merge `dev` |
-| `feature/sv1-khach-sinh-vien` | Giao diện dùng chung, Khách, Sinh viên | #2 | Đã merge `dev` |
-| `feature/sv2-giang-vien` | Màn hình & luồng Giảng viên | #3 | Đã merge `dev` |
-| `feature/sv3-quan-tri` | Quản trị viên + tích hợp, tài liệu phát hành | #4 | Đã merge `dev` |
-
-Sau PR #4, SV3 rà soát bố cục – điều hướng dùng chung, cập nhật bảng kiểm kê (`docs/screen-list.md`) và merge `dev` vào `main` để phát hành.
+| Nhánh | Nội dung | PR |
+|---|---|---|
+| `feature/sv2-mock-api` | Mock API: `db.json` + `js/api.js` | #1 |
+| `feature/sv1-khach-sinh-vien` | Giao diện dùng chung, Khách, Sinh viên | #2 |
+| `feature/sv2-giang-vien` | Màn hình & luồng Giảng viên | #3 |
+| `feature/sv3-quan-tri` | Quản trị viên + tích hợp, tài liệu phát hành | #4 |
 
 ## 5. Kế hoạch kiểm thử & nộp bài
 

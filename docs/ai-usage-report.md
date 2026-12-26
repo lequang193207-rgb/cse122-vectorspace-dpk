@@ -1,4 +1,4 @@
-# Báo cáo sử dụng AI — Nhóm DPK (BTL-02 VectorSpace)
+# Báo cáo sử dụng AI — Nhóm 02 (BTL-02 VectorSpace)
 
 ## 1. Công cụ đã dùng
 
