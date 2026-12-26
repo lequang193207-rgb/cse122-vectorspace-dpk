@@ -996,7 +996,26 @@
     if (!host.childElementCount) host.textContent = "Chưa có khóa học trong danh mục.";
   }
 
+  function parseYouTubeId(input) {
+    const raw = String(input || '').trim();
+    if (!raw) return '';
+    if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+    try {
+      const url = new URL(raw);
+      const host = url.hostname.replace(/^www\./, '');
+      if (host === 'youtu.be') return url.pathname.slice(1).split('/')[0] || '';
+      if (host.endsWith('youtube.com') || host === 'youtube-nocookie.com') {
+        const v = url.searchParams.get('v');
+        if (v) return v;
+        const match = url.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+        if (match) return match[1];
+      }
+    } catch (_) {}
+    return '';
+  }
+
   function mountAudioPlayer(standalone) {
+    const PLAYLIST_KEY = 'vectorspace_audio_playlist_v1';
     const player = document.createElement('aside');
     player.className = 'local-player' + (standalone ? ' local-player-window' : '');
     player.setAttribute('aria-label', 'Trình phát âm thanh');
@@ -1009,13 +1028,21 @@
       <div id="local-player-panel" class="local-player-panel" hidden>
         <input type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" hidden>
         <audio preload="metadata"></audio>
+        <div class="local-player-yt-box" hidden>
+          <iframe class="local-player-yt-frame" title="YouTube Audio" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
         <label class="local-player-range">Tiến độ <span class="local-player-time">0:00 / 0:00</span>
           <input class="local-player-seek" type="range" min="0" max="0" step="0.1" value="0" disabled>
         </label>
         <div class="local-player-source">
-          <p class="local-player-status" role="status">Chưa chọn tệp âm thanh.</p>
+          <p class="local-player-status" role="status">Chưa chọn bài hát.</p>
           <button type="button" class="local-player-pick">Chọn tệp</button>
         </div>
+        <div class="local-player-yt-row">
+          <input type="url" class="local-player-yt-input" placeholder="Dán link YouTube để thêm..." aria-label="Link nhạc YouTube">
+          <button type="button" class="local-player-add-yt">Thêm</button>
+        </div>
+        <ul class="local-player-playlist" aria-label="Danh sách phát"></ul>
         <div class="local-player-actions">
           <button type="button" class="local-player-play" disabled>Phát nhạc</button>
           <button type="button" class="local-player-stop" disabled>Dừng</button>
@@ -1042,9 +1069,118 @@
     const mute = find('.local-player-mute');
     const volume = find('.local-player-volume');
     const volumeValue = find('.local-player-volume-value');
-    let objectUrl;
+    const ytBox = find('.local-player-yt-box');
+    const ytFrame = find('.local-player-yt-frame');
+    const ytInput = find('.local-player-yt-input');
+    const addYtBtn = find('.local-player-add-yt');
+    const playlistEl = find('.local-player-playlist');
     let drag;
+    let activeIndex = -1;
+    let ytPlaying = false;
     audio.volume = .6;
+
+    function loadSavedPlaylist() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(PLAYLIST_KEY) || '[]');
+        return Array.isArray(raw) ? raw.filter(item => item && item.type === 'youtube' && item.videoId) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    const playlist = loadSavedPlaylist();
+
+    function savePlaylist() {
+      try {
+        const toSave = playlist.filter(item => item.type === 'youtube').map(({ id, title, type, videoId }) => ({ id, title, type, videoId }));
+        localStorage.setItem(PLAYLIST_KEY, JSON.stringify(toSave));
+      } catch (_) {}
+    }
+
+    function sendYtCommand(func) {
+      if (!ytFrame.contentWindow) return;
+      ytFrame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args: '' }), '*');
+    }
+
+    function renderPlaylist() {
+      playlistEl.innerHTML = '';
+      if (!playlist.length) {
+        const empty = document.createElement('li');
+        empty.className = 'local-player-playlist-empty';
+        empty.textContent = 'Danh sách phát trống. Dán link YouTube hoặc chọn tệp.';
+        playlistEl.appendChild(empty);
+        return;
+      }
+      playlist.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.className = 'local-player-track' + (idx === activeIndex ? ' is-active' : '');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'local-player-track-play';
+        btn.textContent = (item.type === 'youtube' ? '▶ [YT] ' : '▶ ') + item.title;
+        btn.addEventListener('click', () => playTrack(idx));
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'local-player-track-del';
+        del.setAttribute('aria-label', 'Xóa khỏi danh sách');
+        del.textContent = '×';
+        del.addEventListener('click', () => {
+          if (item.type === 'local' && item.objectUrl) URL.revokeObjectURL(item.objectUrl);
+          playlist.splice(idx, 1);
+          if (activeIndex === idx) {
+            activeIndex = -1;
+            audio.pause();
+            audio.removeAttribute('src');
+            ytFrame.removeAttribute('src');
+            ytBox.hidden = true;
+            ytPlaying = false;
+            play.disabled = true;
+            stop.disabled = true;
+            status.textContent = 'Đã xóa bài đang phát.';
+            find('.local-player-name').textContent = 'Nghe nhạc';
+          } else if (activeIndex > idx) {
+            activeIndex -= 1;
+          }
+          savePlaylist();
+          renderPlaylist();
+        });
+        li.append(btn, del);
+        playlistEl.appendChild(li);
+      });
+    }
+
+    async function playTrack(idx) {
+      const item = playlist[idx];
+      if (!item) return;
+      activeIndex = idx;
+      renderPlaylist();
+      audio.pause();
+      if (item.type === 'youtube') {
+        ytBox.hidden = false;
+        ytFrame.src = `https://www.youtube.com/embed/${encodeURIComponent(item.videoId)}?enablejsapi=1&autoplay=1&rel=0`;
+        ytPlaying = true;
+        status.textContent = item.title;
+        play.disabled = false;
+        stop.disabled = false;
+        play.textContent = 'Tạm dừng';
+        find('.local-player-name').textContent = 'Đang phát';
+        seek.disabled = true;
+        time.textContent = 'YouTube';
+      } else {
+        ytBox.hidden = true;
+        ytFrame.removeAttribute('src');
+        ytPlaying = false;
+        audio.src = item.objectUrl;
+        status.textContent = item.title;
+        play.disabled = false;
+        stop.disabled = false;
+        syncTime();
+        try { await audio.play(); } catch (_) {}
+      }
+      fit();
+    }
+
+    renderPlaylist();
 
     function place(x, y) {
       const root = document.documentElement;
@@ -1082,20 +1218,58 @@
         status.textContent = 'Chọn tệp trong cửa sổ riêng để nghe khi chuyển trang.';
       } else status.textContent = 'Trình duyệt đã chặn cửa sổ riêng.';
     });
+    addYtBtn.addEventListener('click', async () => {
+      const videoId = parseYouTubeId(ytInput.value);
+      if (!videoId) {
+        status.textContent = 'Link YouTube không hợp lệ.';
+        return;
+      }
+      let title = `YouTube (${videoId})`;
+      try {
+        const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&format=json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.title) title = data.title;
+        }
+      } catch (_) {}
+      playlist.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title, type: 'youtube', videoId });
+      savePlaylist();
+      ytInput.value = '';
+      renderPlaylist();
+      if (activeIndex === -1) playTrack(playlist.length - 1);
+      else status.textContent = `Đã thêm: ${title}`;
+    });
+    ytInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        addYtBtn.click();
+      }
+    });
     fileInput.addEventListener('change', () => {
       const file = fileInput.files[0];
       fileInput.value = '';
       if (!file) return;
-      audio.pause();
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-      objectUrl = URL.createObjectURL(file);
-      audio.src = objectUrl;
-      status.textContent = file.name;
-      play.disabled = false;
-      stop.disabled = false;
-      syncTime();
+      const objectUrl = URL.createObjectURL(file);
+      playlist.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, title: file.name, type: 'local', objectUrl });
+      renderPlaylist();
+      playTrack(playlist.length - 1);
     });
     play.addEventListener('click', async () => {
+      const current = playlist[activeIndex];
+      if (current && current.type === 'youtube') {
+        if (ytPlaying) {
+          sendYtCommand('pauseVideo');
+          ytPlaying = false;
+          play.textContent = 'Phát nhạc';
+          find('.local-player-name').textContent = 'Nghe nhạc';
+        } else {
+          sendYtCommand('playVideo');
+          ytPlaying = true;
+          play.textContent = 'Tạm dừng';
+          find('.local-player-name').textContent = 'Đang phát';
+        }
+        return;
+      }
       if (!audio.paused) { audio.pause(); return; }
       try { await audio.play(); }
       catch (error) {
@@ -1103,6 +1277,14 @@
       }
     });
     stop.addEventListener('click', () => {
+      const current = playlist[activeIndex];
+      if (current && current.type === 'youtube') {
+        sendYtCommand('stopVideo');
+        ytPlaying = false;
+        play.textContent = 'Phát nhạc';
+        find('.local-player-name').textContent = 'Nghe nhạc';
+        return;
+      }
       audio.pause();
       if (audio.readyState > 0) audio.currentTime = 0;
       syncTime();
